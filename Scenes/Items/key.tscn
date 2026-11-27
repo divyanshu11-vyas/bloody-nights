@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://vihhltqsqtu0"]
+
+[ext_resource type="PackedScene" uid="uid://dcvsw5fj4jp0c" path="res://assets/Models/others/key_with_tag.glb" id="1_n77a6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3mk8r"]
+size = Vector3(0.10089493, 0.038963318, 0.1880722)
+
+[node name="Key" type="Area3D" unique_id=695760447 groups=["collectible_key"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1704483557]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.0028491914, 0.0009666458, 0.00825119)
+shape = SubResource("BoxShape3D_3mk8r")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1917982866 instance=ExtResource("1_n77a6")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.004812494, 0)

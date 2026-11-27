@@ -1,0 +1,12 @@
+# Godot generated files
+.godot/
+
+# SCons generated files
+.sconsign.dblite
+
+# Compiled/build output
+build/
+bin/
+
+# VS Code local settings (optional)
+.vscode/

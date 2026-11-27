@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cwfacxsm2a2cj"]
+
+[ext_resource type="PackedScene" uid="uid://26b6vkx5e2ra" path="res://assets/Models/Entity/fire_escape__exit_doors.glb" id="1_o26fq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3mk8r"]
+size = Vector3(0.3378601, 1.7590027, 1.6127319)
+
+[node name="exit" type="StaticBody3D" unique_id=394169903 groups=["exit_door"]]
+
+[node name="Sketchfab_Scene" parent="." unique_id=950352327 groups=["exit_door"] instance=ExtResource("1_o26fq")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=756142086 groups=["exit_door"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0137786865, 0.91389465, 0.047027588)
+shape = SubResource("BoxShape3D_3mk8r")

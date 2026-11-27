@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cs20d3302m0gs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3mk8r"]
+radius = 0.35
+height = 1.9
+
+[node name="ErenController" type="ErenController" unique_id=1668124 groups=["navigation_source"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1869469259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_3mk8r")
+
+[node name="head" type="Node3D" parent="." unique_id=1734072599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1100354724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="InteractionRay" type="RayCast3D" parent="head/Camera3D" unique_id=530537787]
+target_position = Vector3(0, 0, -3)
+collide_with_areas = true

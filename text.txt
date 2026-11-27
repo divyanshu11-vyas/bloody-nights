@@ -1,0 +1,100 @@
+Now the question arises that why the fuck shud i use the Scons
+
+src contains the human readable source  code
+bin has the final compiled result
+
+
+USE GODOT-CPP
+       ↓
+FIND MY .CPP FILES IN src/
+       ↓
+COMPILE THEM
+       ↓
+LINK THEM
+       ↓
+MAKE A DLL
+       ↓
+PUT DLL IN bin/
+
+
+
+
+
+eren_controller.h
+       │
+       └── What does ErenController contain?
+
+eren_controller.cpp
+       │
+       └── How does ErenController behave?
+
+
+register_types.h
+       │
+       └── What registration functions exist?
+
+register_types.cpp
+       │
+       └── What do those registration functions do?
+
+
+
+                    GODOT STARTS
+                         │
+                         ▼
+                Finds our GDExtension
+                         │
+                         ▼
+               Loads bloody_nights.dll
+                         │
+                         ▼
+          bloody_nights_library_init()
+                         │
+                         ▼
+             Set up initialization
+                         │
+                         ▼
+      initialize_bloody_nights_module()
+                         │
+                         ▼
+        Are we at SCENE initialization?
+                         │
+                        YES
+                         │
+                         ▼
+       ClassDB::register_class
+              <ErenController>()
+                         │
+                         ▼
+              GODOT NOW KNOWS
+              ErenController
+                         │
+                         ▼
+              ErenController can
+              participate as a
+              Godot extension class
+
+
+
+what does the register_types.cpp do
+
+eren_controller.h/.cpp
+        │
+        │ defines
+        ▼
+ ErenController
+        │
+        │ register_class()
+        ▼
+ Godot ClassDB
+        │
+        ▼
+Godot knows that
+ErenController exists
+
+
+
+
+
+
+

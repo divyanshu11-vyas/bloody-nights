@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d1rykdlh3j5yu"]
+
+[ext_resource type="PackedScene" uid="uid://cs20d3302m0gs" path="res://Scenes/Player/eren.tscn" id="1_gojnm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hsuy3"]
+size = Vector3(800, 0.2, 800)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3mk8r"]
+size = Vector3(800, 0.2, 800)
+
+[node name="TestLevel" type="Node3D" unique_id=1693300941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00072574615, 0, 0)
+
+[node name="ErenController" parent="." unique_id=1668124 instance=ExtResource("1_gojnm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1450033271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=834031800]
+shape = SubResource("BoxShape3D_hsuy3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1925662204]
+mesh = SubResource("BoxMesh_3mk8r")

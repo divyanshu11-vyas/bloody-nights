@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://lfhhm0o62ly"]
+
+[ext_resource type="PackedScene" uid="uid://dfv1uobmxdlnw" path="res://assets/Models/city/procedural_city_5.glb" id="1_8jk4e"]
+
+[node name="OpeningCinematic" type="Node3D" unique_id=2140826341]
+
+[node name="Sketchfab_Scene" parent="." unique_id=292686940 instance=ExtResource("1_8jk4e")]

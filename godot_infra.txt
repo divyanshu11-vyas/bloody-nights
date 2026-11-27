@@ -1,0 +1,119 @@
+                         GODOT STARTS
+                              │
+                              ▼
+                   loads bloody_nights.dll
+                              │
+                              ▼
+                bloody_nights_library_init()
+                              │
+                              ▼
+                    creates InitObject
+                              │
+                ┌─────────────┴─────────────┐
+                ▼                           ▼
+      register_initializer()       register_terminator()
+                │                           │
+                ▼                           ▼
+       initialize_bloody...       uninitialize_bloody...
+                │
+                ▼
+       Is initialization level
+              SCENE?
+                │
+              YES
+                │
+                ▼
+ ClassDB::register_class<ErenController>()
+                │
+                ▼
+       GODOT NOW RECOGNIZES
+          ErenController
+
+
+
+
+
+
+
+register_types.cpp
+      │
+      ├── register_types.h
+      │       └── our init/uninit declarations
+      │
+      ├── eren_controller.h
+      │       └── our ErenController declaration
+      │
+      └── godot.hpp
+              └── GDExtension/Godot initialization machinery
+
+
+
+
+                    GODOT ENGINE
+                         │
+                         │ starts/loads project
+                         ▼
+                 Finds GDExtension
+                         │
+                         ▼
+                Loads our future
+              bloody_nights.dll
+                         │
+                         ▼
+          Looks for configured entry point
+                         │
+                         ▼
+        bloody_nights_library_init()
+                         │
+                         │
+             Godot passes 3 things:
+                         │
+             ┌───────────┼───────────┐
+             ▼           ▼           ▼
+       proc address    library    initialization
+         access        pointer        data
+             │           │           │
+             └───────────┼───────────┘
+                         ▼
+          GDExtensionBinding::InitObject
+                         │
+                         ▼
+              Configure callbacks
+                         │
+            ┌────────────┴─────────────┐
+            │                          │
+            ▼                          ▼
+       INITIALIZER                TERMINATOR
+            │                          │
+            ▼                          ▼
+ initialize_bloody...()       uninitialize_bloody...()
+            │
+            ▼
+     Is level == SCENE?
+            │
+      ┌─────┴─────┐
+      │           │
+     NO          YES
+      │           │
+      ▼           ▼
+   return     ClassDB::register_class
+                   <ErenController>()
+                         │
+                         ▼
+                   GODOT ClassDB
+                         │
+                         ▼
+                  ErenController
+                   now recognized
+                         │
+                         ▼
+                    GAME SCENE
+                         │
+                         ▼
+                       Eren
+                         │
+                         ▼
+                Your C++ gameplay
+
+
+                

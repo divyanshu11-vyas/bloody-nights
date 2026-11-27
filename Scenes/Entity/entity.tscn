@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dfsccvdeeypnx"]
+
+[ext_resource type="PackedScene" uid="uid://cduxwn36adows" path="res://assets/Models/Entity/elon_musk.glb" id="1_apco1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hsuy3"]
+radius = 0.7
+
+[node name="Entity" type="EntityController" unique_id=1348874832]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2145914377]
+shape = SubResource("SphereShape3D_hsuy3")
+
+[node name="Sketchfab_Scene" parent="." unique_id=478369390 instance=ExtResource("1_apco1")]
+transform = Transform3D(-1.3550529e-07, 0, 3.0999997, 0, 3.0999997, 0, -3.0999997, 0, -1.3550529e-07, 0, 0.16678646, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1832292887 groups=["navigation_source"]]
